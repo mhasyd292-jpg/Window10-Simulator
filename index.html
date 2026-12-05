@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 10 Simulator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;color:white;overflow:hidden}
+#desktop{
+height:100dvh;
+background:linear-gradient(135deg,#07569b,#168acb 55%,#042b68);
+background-size:cover;
+position:relative;
+}
+#icons{padding:15px;display:flex;flex-direction:column;gap:22px;width:85px}
+.appicon{width:65px;text-align:center;font-size:13px;cursor:pointer}
+.appicon span{font-size:35px;display:block;margin-bottom:5px}
+#taskbar{
+position:absolute;bottom:0;width:100%;height:48px;
+background:#171717;display:flex;align-items:center;
+gap:15px;padding:0 12px;
+}
+#start{font-size:25px;cursor:pointer}
+#search{background:#333;border:0;color:white;padding:9px;width:120px}
+#clock{margin-left:auto;font-size:12px}
+#startmenu{
+display:none;position:absolute;bottom:48px;left:0;
+width:min(320px,90vw);height:390px;
+background:#202020;padding:20px;box-shadow:0 0 15px #111;
+}
+#startmenu button{display:block;width:100%;text-align:left;
+padding:13px;background:transparent;color:white;border:0;font-size:16px}
+#startmenu button:active{background:#444}
+.window{
+position:absolute;top:12%;left:7%;width:85%;height:65%;
+background:#f0f0f0;color:#111;
+box-shadow:0 5px 25px #1118;display:none;
+border:1px solid #aaa;max-width:600px;
+}
+.titlebar{
+height:40px;background:#1674b9;color:white;
+display:flex;align-items:center;padding:8px;
+touch-action:none;justify-content:space-between;
+}
+.titlebar button{background:transparent;color:white;border:0;font-size:20px}
+.content{padding:15px;height:calc(100% - 40px);overflow:auto}
+.content button{padding:12px;margin:5px}
+textarea{width:100%;height:90%;resize:none;font:16px Arial}
+</style>
+</head>
+<body>
+<div id="desktop">
+<div id="icons">
+<div class="appicon" onclick="openApp('explorer')">
+<span>📁</span>File Explorer</div>
+<div class="appicon" onclick="openApp('notepad')">
+<span>📝</span>Notepad</div>
+<div class="appicon" onclick="openApp('settings')">
+<span>⚙️</span>Settings</div>
+</div>
+
+<div id="startmenu">
+<h2>Start</h2>
+<button onclick="openApp('explorer')">📁 File Explorer</button>
+<button onclick="openApp('notepad')">📝 Notepad</button>
+<button onclick="openApp('settings')">⚙️ Settings</button>
+<button onclick="document.getElementById('startmenu').style.display='none'">Power ⏻</button>
+</div>
+
+<div class="window" id="explorer">
+<div class="titlebar"><span>📁 File Explorer</span>
+<button onclick="closeApp('explorer')">×</button></div>
+<div class="content">
+<h2>Quick access</h2>
+<p>📁 Desktop</p><p>📁 Documents</p>
+<p>📁 Downloads</p><p>🖼️ Pictures</p>
+</div></div>
+
+<div class="window" id="notepad">
+<div class="titlebar"><span>📝 Notepad</span>
+<button onclick="closeApp('notepad')">×</button></div>
+<div class="content">
+<textarea placeholder="Type something here..."></textarea>
+</div></div>
+
+<div class="window" id="settings">
+<div class="titlebar"><span>⚙️ Settings</span>
+<button onclick="closeApp('settings')">×</button></div>
+<div class="content">
+<h2>Settings</h2>
+<button onclick="changeWallpaper()">Change wallpaper</button>
+<p>Personalization</p>
+<p>System</p>
+<p>Devices</p>
+<p>About Windows 10 Simulator</p>
+</div></div>
+
+<div id="taskbar">
+<div id="start" onclick="toggleStart()">⊞</div>
+<input id="search" placeholder="Search">
+<div id="clock"></div>
+</div>
+</div>
+
+<script>
+function toggleStart(){
+let s=document.getElementById('startmenu');
+s.style.display=s.style.display==='block'?'none':'block';
+}
+function openApp(id){
+document.getElementById('startmenu').style.display='none';
+document.querySelectorAll('.window').forEach(w=>w.style.display='none');
+document.getElementById(id).style.display='block';
+}
+function closeApp(id){
+document.getElementById(id).style.display='none';
+}
+function changeWallpaper(){
+document.getElementById('desktop').style.background=
+'linear-gradient(135deg,#6425a5,#e04d87)';
+}
+function updateClock(){
+document.getElementById('clock').textContent=
+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Touch-friendly draggable windows
+document.querySelectorAll('.titlebar').forEach(bar=>{
+let win=bar.parentElement,drag=false,sx=0,sy=0,left=0,top=0;
+bar.addEventListener('pointerdown',e=>{
+if(e.target.tagName==='BUTTON')return;
+drag=true;
+sx=e.clientX;sy=e.clientY;
+left=win.offsetLeft;top=win.offsetTop;
+bar.setPointerCapture(e.pointerId);
+});
+bar.addEventListener('pointermove',e=>{
+if(!drag)return;
+win.style.left=Math.max(0,left+e.clientX-sx)+'px';
+win.style.top=Math.max(0,top+e.clientY-sy)+'px';
+});
+bar.addEventListener('pointerup',()=>drag=false);
+});
+</script>
+</body>
+</html>
