@@ -1,148 +1,351 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Windows 10 Simulator</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:white;overflow:hidden}
+body{margin:0;font-family:"Segoe UI",Arial;color:white;overflow:hidden}
 #desktop{
 height:100dvh;
-background:linear-gradient(135deg,#07569b,#168acb 55%,#042b68);
-background-size:cover;
+background:linear-gradient(125deg,#07549b,#087fc0 55%,#052e68);
 position:relative;
+background-size:cover
 }
-#icons{padding:15px;display:flex;flex-direction:column;gap:22px;width:85px}
-.appicon{width:65px;text-align:center;font-size:13px;cursor:pointer}
-.appicon span{font-size:35px;display:block;margin-bottom:5px}
+#desktop:after{
+content:"";position:absolute;right:12%;top:20%;
+width:190px;height:190px;pointer-events:none;
+background:linear-gradient(90deg,#fff2 49%,transparent 50%),
+linear-gradient(#fff2 49%,transparent 50%);
+filter:drop-shadow(0 0 20px #fff2);
+}
+#icons{position:absolute;top:8px;left:8px;display:grid;gap:17px;z-index:1}
+.desktop-icon{width:82px;text-align:center;cursor:pointer;font-size:12px;padding:5px}
+.desktop-icon span{display:block;font-size:35px;margin-bottom:5px}
+.desktop-icon:active{background:#ffffff44}
 #taskbar{
-position:absolute;bottom:0;width:100%;height:48px;
+height:48px;position:absolute;bottom:0;left:0;right:0;
 background:#171717;display:flex;align-items:center;
-gap:15px;padding:0 12px;
+gap:5px;padding:0 9px;z-index:50
 }
-#start{font-size:25px;cursor:pointer}
-#search{background:#333;border:0;color:white;padding:9px;width:120px}
-#clock{margin-left:auto;font-size:12px}
+.taskbutton{height:44px;min-width:44px;padding:0 10px;
+border:0;background:transparent;color:white;font-size:20px}
+.taskbutton:active,.taskbutton:hover{background:#444}
+#searchbox{width:min(190px,35vw);height:35px;border:0;
+padding:8px;background:#fff;color:#222;font-size:14px}
+#tray{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px}
+#clock{text-align:right}
 #startmenu{
 display:none;position:absolute;bottom:48px;left:0;
-width:min(320px,90vw);height:390px;
-background:#202020;padding:20px;box-shadow:0 0 15px #111;
+width:min(350px,94vw);height:min(480px,75vh);
+background:#202020;z-index:45;padding:18px;
+box-shadow:0 0 20px #0009;overflow:auto
 }
-#startmenu button{display:block;width:100%;text-align:left;
-padding:13px;background:transparent;color:white;border:0;font-size:16px}
-#startmenu button:active{background:#444}
+#startmenu h3{font-weight:400}
+.startapp{display:block;width:100%;padding:12px;text-align:left;
+color:white;background:transparent;border:0;font-size:15px}
+.startapp:active,.startapp:hover{background:#444}
 .window{
-position:absolute;top:12%;left:7%;width:85%;height:65%;
-background:#f0f0f0;color:#111;
-box-shadow:0 5px 25px #1118;display:none;
-border:1px solid #aaa;max-width:600px;
+position:absolute;top:9%;left:5%;width:90%;height:75%;
+max-width:850px;max-height:700px;min-height:260px;
+background:#f0f0f0;color:#222;z-index:5;
+box-shadow:0 5px 30px #0008;display:none;
+border:1px solid #777
 }
 .titlebar{
-height:40px;background:#1674b9;color:white;
-display:flex;align-items:center;padding:8px;
-touch-action:none;justify-content:space-between;
+height:37px;background:#1674b9;color:white;
+display:flex;align-items:center;justify-content:space-between;
+padding-left:12px;touch-action:none;user-select:none
 }
-.titlebar button{background:transparent;color:white;border:0;font-size:20px}
-.content{padding:15px;height:calc(100% - 40px);overflow:auto}
-.content button{padding:12px;margin:5px}
-textarea{width:100%;height:90%;resize:none;font:16px Arial}
+.titlebar button{height:36px;width:43px;border:0;
+background:transparent;color:white;font-size:20px}
+.titlebar button:hover{background:#444}
+.titlebar .close:hover{background:#c42b1c}
+.content{height:calc(100% - 37px);overflow:auto;padding:16px}
+.content button{padding:10px;margin:4px;cursor:pointer}
+#browser{background:#fff}
+.browser-top{background:#ddd;padding:5px;color:#333}
+.tabs{display:flex;gap:5px}
+.tab{background:#f7f7f7;padding:7px 12px;border-radius:7px 7px 0 0}
+.browser-controls{display:flex;align-items:center;gap:5px;padding:6px}
+.browser-controls button{border:0;background:transparent;padding:8px}
+#address{flex:1;min-width:0;border:0;border-radius:20px;
+background:#fff;padding:10px;color:#222}
+#googlepage{height:calc(100% - 92px);overflow:auto;
+background:white;color:#222;text-align:center;padding:40px 12px}
+.googlelogo{font-size:48px;font-weight:600;letter-spacing:-3px}
+.google-search{width:min(570px,95%);height:45px;border-radius:25px;
+border:1px solid #ddd;padding:0 18px;font-size:16px}
+.gbutton{background:#f4f4f4;border:0;border-radius:5px}
+#settingsnav{display:flex;flex-wrap:wrap;gap:5px}
+#settingsnav button{background:#ddd;border:0;padding:12px}
+.settingpage{padding:12px}
+.settingpage h2{font-weight:400}
+.settingpage label{display:block;margin:15px 0}
+input,select{padding:9px;max-width:100%}
+textarea{width:100%;height:90%;font:16px Arial}
+#login{
+position:absolute;inset:0;background:linear-gradient(130deg,#07569c,#152c60);
+z-index:100;display:none;align-items:center;justify-content:center;
+text-align:center
+}
+#login input{display:block;margin:12px auto;width:230px}
+#login button{padding:12px 25px}
+#profile{display:none}
+#keyboardhint{font-size:12px;color:#777}
 </style>
 </head>
 <body>
 <div id="desktop">
 <div id="icons">
-<div class="appicon" onclick="openApp('explorer')">
-<span>📁</span>File Explorer</div>
-<div class="appicon" onclick="openApp('notepad')">
-<span>📝</span>Notepad</div>
-<div class="appicon" onclick="openApp('settings')">
-<span>⚙️</span>Settings</div>
+<div class="desktop-icon" onclick="openApp('explorer')"><span>📁</span>This PC</div>
+<div class="desktop-icon" onclick="openApp('browser')"><span>🌐</span>Google Chrome</div>
+<div class="desktop-icon" onclick="openApp('notepad')"><span>📝</span>Notepad</div>
+<div class="desktop-icon" onclick="openApp('settings')"><span>⚙️</span>Settings</div>
+<div class="desktop-icon" onclick="showLogin()"><span>👤</span>Account</div>
 </div>
 
+<!-- START MENU -->
 <div id="startmenu">
-<h2>Start</h2>
-<button onclick="openApp('explorer')">📁 File Explorer</button>
-<button onclick="openApp('notepad')">📝 Notepad</button>
-<button onclick="openApp('settings')">⚙️ Settings</button>
-<button onclick="document.getElementById('startmenu').style.display='none'">Power ⏻</button>
+<h3>Start</h3>
+<div id="profile">👤 <span id="profileName"></span></div>
+<button class="startapp" onclick="openApp('browser')">🌐 Google Chrome</button>
+<button class="startapp" onclick="openApp('explorer')">📁 File Explorer</button>
+<button class="startapp" onclick="openApp('notepad')">📝 Notepad</button>
+<button class="startapp" onclick="openApp('settings')">⚙️ Settings</button>
+<button class="startapp" onclick="showLogin()">👤 Sign in / Account</button>
 </div>
 
+<!-- GOOGLE BROWSER -->
+<div class="window" id="browser">
+<div class="titlebar" onpointerdown="dragStart(event)">
+<span>🌐 Google Chrome</span>
+<div>
+<button onclick="minimize('browser')">−</button>
+<button onclick="maximize('browser')">□</button>
+<button class="close" onclick="closeApp('browser')">×</button>
+</div>
+</div>
+<div class="browser-top">
+<div class="tabs"><div class="tab">🌐 Google</div></div>
+<div class="browser-controls">
+<button onclick="googleHome()">←</button>
+<button onclick="googleHome()">⟳</button>
+<input id="address" value="https://www.google.com" placeholder="Search Google or enter address">
+<button onclick="goAddress()">➜</button>
+</div>
+</div>
+<div id="googlepage">
+<div class="googlelogo">
+<span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span>
+</div>
+<br><br>
+<form onsubmit="googleSearch(event)">
+<input class="google-search" id="googlequery" placeholder="Search Google or type a URL">
+<br><br>
+<button class="gbutton">Google Search</button>
+<button class="gbutton" type="button" onclick="window.open('https://www.google.com/doodles','_blank')">I'm Feeling Lucky</button>
+</form>
+<br>
+<p style="font-size:12px;color:#777">Google Search • Windows 10 Simulator</p>
+</div>
+</div>
+
+<!-- FILE EXPLORER -->
 <div class="window" id="explorer">
-<div class="titlebar"><span>📁 File Explorer</span>
-<button onclick="closeApp('explorer')">×</button></div>
+<div class="titlebar" onpointerdown="dragStart(event)">
+<span>📁 File Explorer</span>
+<div><button onclick="minimize('explorer')">−</button>
+<button onclick="maximize('explorer')">□</button>
+<button class="close" onclick="closeApp('explorer')">×</button></div>
+</div>
 <div class="content">
 <h2>Quick access</h2>
 <p>📁 Desktop</p><p>📁 Documents</p>
 <p>📁 Downloads</p><p>🖼️ Pictures</p>
-</div></div>
+<p>💻 This PC</p><p>💾 Local Disk (C:)</p>
+</div>
+</div>
 
+<!-- NOTEPAD -->
 <div class="window" id="notepad">
-<div class="titlebar"><span>📝 Notepad</span>
-<button onclick="closeApp('notepad')">×</button></div>
-<div class="content">
-<textarea placeholder="Type something here..."></textarea>
-</div></div>
+<div class="titlebar" onpointerdown="dragStart(event)">
+<span>📝 Notepad</span>
+<div><button onclick="minimize('notepad')">−</button>
+<button onclick="maximize('notepad')">□</button>
+<button class="close" onclick="closeApp('notepad')">×</button></div>
+</div>
+<div class="content"><textarea placeholder="Welcome to Windows 10 Notepad!"></textarea></div>
+</div>
 
+<!-- SETTINGS -->
 <div class="window" id="settings">
-<div class="titlebar"><span>⚙️ Settings</span>
-<button onclick="closeApp('settings')">×</button></div>
+<div class="titlebar" onpointerdown="dragStart(event)">
+<span>⚙️ Settings</span>
+<div><button onclick="minimize('settings')">−</button>
+<button onclick="maximize('settings')">□</button>
+<button class="close" onclick="closeApp('settings')">×</button></div>
+</div>
 <div class="content">
-<h2>Settings</h2>
-<button onclick="changeWallpaper()">Change wallpaper</button>
-<p>Personalization</p>
-<p>System</p>
-<p>Devices</p>
-<p>About Windows 10 Simulator</p>
-</div></div>
+<h2>Windows Settings</h2>
+<div id="settingsnav">
+<button onclick="settingPage('system')">🖥️ System</button>
+<button onclick="settingPage('personal')">🎨 Personalization</button>
+<button onclick="settingPage('devices')">🖱️ Devices</button>
+<button onclick="settingPage('account')">👤 Accounts</button>
+<button onclick="settingPage('about')">ℹ️ About</button>
+</div>
+<div id="settingcontent" class="settingpage">
+<h2>System</h2>
+<p>Welcome to Windows 10 Simulator settings.</p>
+<p>Choose a category above.</p>
+</div>
+</div>
+</div>
 
+<!-- LOGIN -->
+<div id="login">
+<div>
+<div style="font-size:65px">👤</div>
+<h2>Welcome to Windows 10</h2>
+<p>Sign in to your simulator</p>
+<input id="username" placeholder="Your display name">
+<button onclick="signIn()">Sign in</button>
+<p><button onclick="hideLogin()">Cancel</button></p>
+<p style="font-size:11px">Demo account only. No password is collected.</p>
+</div>
+</div>
+
+<!-- TASKBAR -->
 <div id="taskbar">
-<div id="start" onclick="toggleStart()">⊞</div>
-<input id="search" placeholder="Search">
+<button class="taskbutton" onclick="toggleStart()">⊞</button>
+<input id="searchbox" placeholder="Search" onkeydown="if(event.key==='Enter'){document.getElementById('googlequery').value=this.value;openApp('browser');googleSearchFromBar(this.value)}">
+<button class="taskbutton" onclick="openApp('explorer')">📁</button>
+<button class="taskbutton" onclick="openApp('browser')">🌐</button>
+<button class="taskbutton" onclick="openApp('notepad')">📝</button>
+<div id="tray">
+<span>🔊</span><span>📶</span>
 <div id="clock"></div>
+</div>
 </div>
 </div>
 
 <script>
+let z=10;
 function toggleStart(){
 let s=document.getElementById('startmenu');
 s.style.display=s.style.display==='block'?'none':'block';
 }
 function openApp(id){
 document.getElementById('startmenu').style.display='none';
-document.querySelectorAll('.window').forEach(w=>w.style.display='none');
-document.getElementById(id).style.display='block';
+let w=document.getElementById(id);
+w.style.display='block';w.style.zIndex=++z;
 }
-function closeApp(id){
-document.getElementById(id).style.display='none';
+function closeApp(id){document.getElementById(id).style.display='none'}
+function minimize(id){closeApp(id)}
+function maximize(id){
+let w=document.getElementById(id);
+if(w.dataset.max==='yes'){
+w.style.left='5%';w.style.top='9%';w.style.width='90%';w.style.height='75%';w.dataset.max='';
+}else{
+w.style.left='0';w.style.top='0';w.style.width='100%';
+w.style.height='calc(100% - 48px)';w.dataset.max='yes';
 }
-function changeWallpaper(){
-document.getElementById('desktop').style.background=
-'linear-gradient(135deg,#6425a5,#e04d87)';
+}
+function dragStart(e){
+if(e.target.tagName==='BUTTON')return;
+let w=e.currentTarget.parentElement;
+let x=e.clientX,y=e.clientY,l=w.offsetLeft,t=w.offsetTop;
+e.currentTarget.setPointerCapture(e.pointerId);
+function move(ev){
+w.style.left=Math.max(0,l+ev.clientX-x)+'px';
+w.style.top=Math.max(0,t+ev.clientY-y)+'px';
+}
+function stop(){
+e.currentTarget.removeEventListener('pointermove',move);
+e.currentTarget.removeEventListener('pointerup',stop);
+}
+e.currentTarget.addEventListener('pointermove',move);
+e.currentTarget.addEventListener('pointerup',stop);
+}
+function googleHome(){
+document.getElementById('googlepage').innerHTML=`
+<div class="googlelogo"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></div>
+<br><br><form onsubmit="googleSearch(event)">
+<input class="google-search" id="googlequery" placeholder="Search Google or type a URL">
+<br><br><button class="gbutton">Google Search</button></form>`;
+document.getElementById('address').value='https://www.google.com';
+}
+function googleSearch(e){
+e.preventDefault();
+let q=document.getElementById('googlequery').value.trim();
+if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+}
+function googleSearchFromBar(q){
+if(q.trim())window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+}
+function goAddress(){
+let value=document.getElementById('address').value.trim();
+if(!value)return;
+let url=value.includes(' ')?
+'https://www.google.com/search?q='+encodeURIComponent(value):
+(value.startsWith('http')?value:'https://'+value);
+window.open(url,'_blank');
+}
+function settingPage(page){
+let c=document.getElementById('settingcontent');
+if(page==='system')c.innerHTML=`
+<h2>System</h2><p>Display: Simulator screen</p>
+<p>Sound: 🔊 Enabled (visual demo)</p><p>Notifications: Enabled</p>`;
+if(page==='personal')c.innerHTML=`
+<h2>Personalization</h2><p>Choose your desktop background:</p>
+<button onclick="wallpaper(1)">Windows Blue</button>
+<button onclick="wallpaper(2)">Purple</button>
+<button onclick="wallpaper(3)">Dark</button>`;
+if(page==='devices')c.innerHTML=`
+<h2>Devices</h2><h3>🖱️ Mouse</h3>
+<label>Pointer speed <input type="range" min="1" max="10" value="5"></label>
+<p>Mouse support: Touch and physical mouse</p>
+<h3>⌨️ Keyboard</h3><p>Physical keyboard supported.</p>
+<p>Shortcuts: Ctrl+S, Ctrl+A, Ctrl+C, Ctrl+V</p>`;
+if(page==='account')c.innerHTML=`
+<h2>Accounts</h2><p>Local simulator profile</p>
+<button onclick="showLogin()">Sign in / Change name</button>`;
+if(page==='about')c.innerHTML=`
+<h2>About</h2><p>Windows 10 Simulator</p>
+<p>Version 2.0</p><p>Browser-based operating system simulation.</p>`;
+}
+function wallpaper(n){
+let d=document.getElementById('desktop');
+d.style.background=n===1?'linear-gradient(125deg,#07549b,#087fc0,#052e68)':n===2?'linear-gradient(125deg,#6425a5,#e04d87)':'linear-gradient(125deg,#111,#333,#050505)';
+}
+function showLogin(){document.getElementById('login').style.display='flex';document.getElementById('startmenu').style.display='none'}
+function hideLogin(){document.getElementById('login').style.display='none'}
+function signIn(){
+let name=document.getElementById('username').value.trim();
+if(!name){alert('Please enter a display name');return}
+document.getElementById('profileName').textContent=name;
+document.getElementById('profile').style.display='block';
+hideLogin();
 }
 function updateClock(){
-document.getElementById('clock').textContent=
-new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+let d=new Date();
+document.getElementById('clock').innerHTML=
+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'<br>'+
+d.toLocaleDateString();
 }
-setInterval(updateClock,1000);
-updateClock();
+setInterval(updateClock,1000);updateClock();
 
-// Touch-friendly draggable windows
-document.querySelectorAll('.titlebar').forEach(bar=>{
-let win=bar.parentElement,drag=false,sx=0,sy=0,left=0,top=0;
-bar.addEventListener('pointerdown',e=>{
-if(e.target.tagName==='BUTTON')return;
-drag=true;
-sx=e.clientX;sy=e.clientY;
-left=win.offsetLeft;top=win.offsetTop;
-bar.setPointerCapture(e.pointerId);
-});
-bar.addEventListener('pointermove',e=>{
-if(!drag)return;
-win.style.left=Math.max(0,left+e.clientX-sx)+'px';
-win.style.top=Math.max(0,top+e.clientY-sy)+'px';
-});
-bar.addEventListener('pointerup',()=>drag=false);
+// Keyboard shortcuts
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'){
+document.getElementById('startmenu').style.display='none';
+}
+if(e.key==='Meta'||e.key==='F1')toggleStart();
+if(e.ctrlKey&&e.key.toLowerCase()==='e')openApp('explorer');
+if(e.ctrlKey&&e.key.toLowerCase()==='n')openApp('notepad');
 });
 </script>
 </body>
